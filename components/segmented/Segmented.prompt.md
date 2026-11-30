@@ -1,4 +1,4 @@
-Pick one of a few short options, in place: format, bit depth, a mode. A toggle group of buttons; the chosen one carries `aria-pressed="true"` (or the `.active` class).
+Pick one of a few short options, in place: format, bit depth, a mode. A toggle group of separate pill buttons (no shared track); the chosen one carries `aria-pressed="true"` (or the `.active` class).
 
 ```jsx
 <Segmented label="Format" options={[{ value: 'wav', label: 'WAV' }, { value: 'flac', label: 'FLAC' }]} value={format} onChange={setFormat} />
