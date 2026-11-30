@@ -8,4 +8,5 @@ export interface SliderProps {
   label?: string;
   valueLabel?: string | number;
   accent?: 'primary' | 'secondary';
+  disabled?: boolean;
 }

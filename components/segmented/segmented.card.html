@@ -1,0 +1,9 @@
+<!-- @dsCard group="Components" viewport="700x150" name="Segmented" -->
+<html><head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;background:var(--surface-app);padding:24px;font-family:var(--font-body);display:flex;flex-direction:column;gap:16px;align-items:flex-start}</style></head>
+<body data-theme="dark">
+<div class="ds-segmented" role="group" aria-label="Format"><button type="button" class="ds-segmented-item" aria-pressed="true">WAV</button><button type="button" class="ds-segmented-item" aria-pressed="false">FLAC</button><button type="button" class="ds-segmented-item" aria-pressed="false">MP3</button><button type="button" class="ds-segmented-item" aria-pressed="false">Opus</button></div>
+<div class="ds-segmented" role="group" aria-label="Bit depth"><button type="button" class="ds-segmented-item" aria-pressed="false">16-bit</button><button type="button" class="ds-segmented-item" aria-pressed="true">24-bit</button><button type="button" class="ds-segmented-item" aria-pressed="false" disabled>32 float</button></div>
+<div class="ds-segmented disabled" role="group" aria-label="Oversampling (disabled)"><button type="button" class="ds-segmented-item" aria-pressed="false" disabled>Off</button><button type="button" class="ds-segmented-item" aria-pressed="true" disabled>4x</button></div>
+<script src="../../scripts/ds-eval-apply.js"></script></body></html>

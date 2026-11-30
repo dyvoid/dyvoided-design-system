@@ -44,12 +44,23 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 /* ===== Tabs ===== */
 .ds-tabs{display:flex;gap:4px;border-bottom:var(--border-width) solid var(--border-subtle)}
 .ds-tab{position:relative;padding:8px 4px;margin-right:20px;font-size:var(--text-sm);font-weight:500;color:var(--text-tertiary);background:none;border:none;cursor:pointer;font-family:var(--font-body);transition:color var(--duration-fast) var(--ease-standard)}
-.ds-tab:hover{color:var(--text-secondary)}
+.ds-tab:not(:disabled):not(.disabled):hover{color:var(--text-secondary)}
 .ds-tab.active{color:var(--text-primary);font-weight:600}
 .ds-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--primary-400),var(--primary-600));opacity:0;transition:opacity var(--duration-base) var(--ease-out)}
 .ds-tab.active::after{opacity:1}
-.ds-tab:not(.active):hover::after{opacity:.35}
+.ds-tab:not(.active):not(:disabled):not(.disabled):hover::after{opacity:.35}
+.ds-tab:disabled,.ds-tab.disabled{color:var(--text-disabled);cursor:not-allowed}
 .ds-tab:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* ---- Segmented: pick one of a few short options, in place (a toggle group) ---- */
+.ds-segmented{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:var(--radius-sm);background:var(--control-track);border:var(--border-width) solid var(--border-subtle);box-shadow:var(--inset-rail)}
+.ds-segmented-item{height:calc(var(--control-height-sm) - 6px);padding:0 var(--space-3);border-radius:var(--radius-xs);border:var(--border-width) solid transparent;background:none;color:var(--text-secondary);font-family:var(--font-body);font-size:var(--text-sm);font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}
+.ds-segmented-item:not(:disabled):not(.disabled):not(.active):not([aria-pressed="true"]):not([aria-checked="true"]):hover{background:var(--surface-hover);color:var(--text-primary)}
+.ds-segmented-item.active,.ds-segmented-item[aria-pressed="true"],.ds-segmented-item[aria-checked="true"]{background:var(--primary-muted-bg);border-color:var(--primary-400);color:var(--text-primary);box-shadow:var(--inset-highlight)}
+.ds-segmented-item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ds-segmented-item:disabled,.ds-segmented-item.disabled{color:var(--text-disabled);cursor:not-allowed}
+.ds-segmented-item:is(.active,[aria-pressed="true"],[aria-checked="true"]):is(:disabled,.disabled){background:var(--surface-raised);border-color:var(--border-strong);color:var(--text-tertiary);box-shadow:none}
+.ds-segmented.disabled{box-shadow:none}
 
 /* ===== Slider ===== */
 .ds-slider-field{margin-bottom:var(--space-6)}
@@ -61,6 +72,9 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 .ds-slider-knob{position:absolute;top:-5px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:linear-gradient(180deg,var(--gray-50),var(--gray-200));box-shadow:var(--shadow-sm),inset 0 1px 0 oklch(100% 0 0 / 0.5);border:2px solid var(--primary);transition:box-shadow var(--duration-fast) var(--ease-standard)}
 .ds-slider-track:has(input:active) .ds-slider-knob,.ds-slider-track:has(input:focus-visible) .ds-slider-knob{box-shadow:var(--shadow-sm),inset 0 1px 0 oklch(100% 0 0 / 0.5),0 0 0 4px var(--primary-muted-bg)}
 .ds-slider-track input{position:absolute;inset:-7px 0;width:100%;height:22px;margin:0;opacity:0;cursor:pointer}
+.ds-slider-track:has(input:disabled),.ds-slider-track.disabled,.ds-slider-field.disabled .ds-slider-track{opacity:.5;box-shadow:none}
+.ds-slider-track input:disabled{cursor:not-allowed}
+.ds-slider-field:has(input:disabled) .ds-slider-label,.ds-slider-field:has(input:disabled) .ds-slider-value,.ds-slider-field.disabled .ds-slider-label,.ds-slider-field.disabled .ds-slider-value{color:var(--text-disabled)}
 /* Tick rail — auto-rendered below the track as part of the component.
    20 perceptual steps via a repeating gradient; no markup required.
    Suppressed when an explicit .ds-slider-ticks element is present. */
@@ -70,18 +84,18 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 
 /* ===== Checkbox ===== */
 .ds-check{display:flex;align-items:center;gap:10px;cursor:pointer}
-.ds-check.disabled{cursor:not-allowed}
+.ds-check.disabled,.ds-check:has(input:disabled){cursor:not-allowed}
 .ds-checkbox{width:15px;height:15px;box-sizing:border-box;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;border:var(--border-width) solid var(--border-strong);background:var(--control-track);box-shadow:var(--inset-rail);transition:background var(--duration-base) var(--ease-standard),border-color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
 .ds-checkbox.on{border-color:var(--primary);background:linear-gradient(180deg,oklch(from var(--primary-400) calc(l + 0.04 * var(--presence)) c h),oklch(from var(--primary-600) calc(l - 0.04 * var(--presence)) c h));box-shadow:var(--inset-highlight)}
 .ds-checkbox-inner{width:7px;height:7px;border-radius:2px;background:var(--text-on-accent)}
 .ds-checkbox-inner.mixed{height:2px;border-radius:1px}
-.ds-checkbox.off-disabled{opacity:.5}
+.ds-checkbox.off-disabled,.ds-check:has(input:disabled) .ds-checkbox,.ds-check.disabled .ds-checkbox{opacity:.5}
 .ds-check-label{font-size:var(--text-base);color:var(--text-primary)}
-.ds-check-label.disabled{color:var(--text-disabled)}
+.ds-check-label.disabled,.ds-check:has(input:disabled) .ds-check-label,.ds-check.disabled .ds-check-label{color:var(--text-disabled)}
 
 /* ===== Switch ===== */
 .ds-switch-item{display:flex;align-items:center;gap:10px;cursor:pointer}
-.ds-switch-item.disabled{cursor:not-allowed;opacity:.5}
+.ds-switch-item.disabled,.ds-switch-item:has(input:disabled){cursor:not-allowed;opacity:.5}
 .ds-switch-track{width:30px;height:17px;box-sizing:border-box;border-radius:var(--radius-full);position:relative;background:var(--control-track);border:var(--border-width) solid var(--border-strong);box-shadow:var(--inset-rail);transition:background var(--duration-base) var(--ease-standard),border-color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
 .ds-switch-track.on{border-color:var(--primary);background:var(--primary-muted-bg);box-shadow:var(--inset-rail),inset 0 0 0 1px oklch(from var(--primary-seed) l c h / 0.2)}
 .ds-switch-thumb{position:absolute;top:1px;left:1px;width:13px;height:13px;border-radius:var(--radius-full);background:linear-gradient(180deg,var(--gray-400),var(--gray-600));box-shadow:var(--shadow-sm);transition:transform var(--duration-base) var(--ease-spring),background var(--duration-base)}
@@ -92,11 +106,13 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 .ds-input-field{display:flex;flex-direction:column;gap:6px}
 .ds-input-label{font-size:var(--text-sm);color:var(--text-secondary);font-weight:500}
 .ds-input-box{height:var(--control-height-md);padding:0 var(--space-3);border-radius:var(--radius-sm);background:linear-gradient(180deg,oklch(from var(--surface-sunken) calc(l - 0.015 * var(--presence)) c h),var(--surface-sunken));border:var(--border-width) solid var(--border-subtle);box-shadow:var(--inset-rail);display:flex;align-items:center;transition:border-color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
-.ds-input-box:not(:focus-within):not(.error):hover{border-color:var(--border-strong)}
+.ds-input-box:not(:focus-within):not(.error):not(.disabled):not(:has(.ds-input:disabled)):hover{border-color:var(--border-strong)}
 .ds-input-box.focus,.ds-input-box:focus-within{border-color:var(--primary);box-shadow:var(--focus-ring)}
 .ds-input-box.error{border-color:var(--danger-500)}
 .ds-input-box.error:focus-within,.ds-input-box.error.focus{border-color:var(--danger-500);box-shadow:var(--focus-ring)}
 .ds-input{border:none;outline:none;background:transparent;color:var(--text-primary);font-size:var(--text-base);font-family:var(--font-body);width:100%}
+.ds-input-box.disabled,.ds-input-box:has(.ds-input:disabled){background:var(--surface-raised);border-color:var(--border-subtle);box-shadow:none;cursor:not-allowed}
+.ds-input:disabled{color:var(--text-disabled);cursor:not-allowed}
 .ds-input-error{font-size:var(--text-xs);color:var(--danger-500)}
 
 /* ===== Select ===== */
@@ -127,11 +143,11 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 @starting-style{.ds-menu:not([hidden]){opacity:0;transform:scale(0.97)}}
 .ds-menu-header{font-family:var(--font-mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--text-tertiary);padding:6px 10px 4px}
 .ds-menu-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:var(--radius-xs);font-size:var(--text-base);color:var(--text-secondary);background:none;border:none;width:100%;text-align:left;cursor:pointer;font-family:var(--font-body)}
-.ds-menu-item:hover{background:var(--surface-hover);color:var(--text-primary)}
+.ds-menu-item:not(.disabled):not(:disabled):hover{background:var(--surface-hover);color:var(--text-primary)}
 .ds-menu-item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ds-menu-item.disabled{color:var(--text-disabled);cursor:not-allowed}
+.ds-menu-item.disabled,.ds-menu-item:disabled{color:var(--text-disabled);cursor:not-allowed}
 .ds-menu-item.danger{color:var(--danger-400)}
-.ds-menu-item.danger:hover{background:var(--danger-muted-bg);color:var(--danger-400)}
+.ds-menu-item.danger:not(.disabled):not(:disabled):hover{background:var(--danger-muted-bg);color:var(--danger-400)}
 .ds-menu-item .l{flex:1}
 .ds-menu-sc{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-tertiary)}
 .ds-menu-sep{height:1px;background:var(--border-subtle);margin:4px 6px}
@@ -236,9 +252,10 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 .ds-cmd-group{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}
 .ds-cmd-header{font-family:var(--font-mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--text-tertiary);padding:8px 10px 5px}
 .ds-cmd-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-sm);font-size:var(--text-base);color:var(--text-secondary);background:none;border:none;width:100%;text-align:left;cursor:pointer;font-family:var(--font-body)}
-.ds-cmd-item:hover{background:var(--surface-hover);color:var(--text-primary)}
+.ds-cmd-item:not(.disabled):not(:disabled):hover{background:var(--surface-hover);color:var(--text-primary)}
 .ds-cmd-item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ds-cmd-item.active{background:var(--primary-muted-bg);color:var(--text-primary)}
+.ds-cmd-item.disabled,.ds-cmd-item:disabled{color:var(--text-disabled);cursor:not-allowed}
 .ds-cmd-item .l{flex:1}
 .ds-cmd-sc{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-tertiary)}
 .ds-cmd-hint{font-size:var(--text-xs);color:var(--text-tertiary)}

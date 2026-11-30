@@ -43,8 +43,8 @@ Rules:
 
 - `styles.css` — the one entry point. Import this in any consuming app.
 - `tokens/` — colors, typography, spacing, effects (shadow/radius/focus-ring), motion, interaction (hover/press/focus-visible + reduced-motion + native browser surfaces), scrollbar.
-- `components/` — 22 reusable primitives, each with a `.jsx` reference implementation and a canonical `.card.html` visual specimen (ProgressBar and Spinner share `progress.card.html`), plus the CSS-only Scrim:
-  - Button, Input, Select, Checkbox, Switch, Slider
+- `components/` — 23 reusable primitives, each with a `.jsx` reference implementation and a canonical `.card.html` visual specimen (ProgressBar and Spinner share `progress.card.html`), plus the CSS-only Scrim:
+  - Button, Input, Select, Checkbox, Switch, Slider, Segmented
   - Panel, DataTable
   - Badge, Tooltip, Toast, EmptyState, ProgressBar, Spinner
   - Tabs, Breadcrumb, SidebarNav
@@ -104,3 +104,5 @@ Every interactive element uses semantic HTML with ARIA roles and states. `:focus
 | Open | `ArrowUp`/`ArrowDown` move, `Home`/`End` jump, letters type-ahead, `Enter` commits, `Escape` closes and returns focus, `Tab` closes and moves on |
 
 `.ds-select-option.active` marks where the keyboard is, which is a different thing from `.sel`, the chosen value. `.ds-select-field:disabled` covers the disabled trigger.
+
+**Every interactive component has a disabled state**, reachable two ways: the native `disabled` attribute on the control (`<button disabled>`, `<input disabled>`; wrappers such as `.ds-check`, `.ds-switch-item`, `.ds-input-box` and `.ds-slider-track` follow the input inside them via `:has()`), or the `.disabled` class where there is no native control. Disabled means `--text-disabled`, a muted surface or 50% opacity on the control's visual, `cursor: not-allowed`, and no hover or press response. A disabled selected option (Segmented, Tabs) keeps showing the selection, dimmed, so the current value stays readable.
