@@ -74,12 +74,18 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 .ds-slider-track:has(input:disabled),.ds-slider-track.disabled,.ds-slider-field.disabled .ds-slider-track{opacity:.5;box-shadow:none}
 .ds-slider-track input:disabled{cursor:not-allowed}
 .ds-slider-field:has(input:disabled) .ds-slider-label,.ds-slider-field:has(input:disabled) .ds-slider-value,.ds-slider-field.disabled .ds-slider-label,.ds-slider-field.disabled .ds-slider-value{color:var(--text-disabled)}
-/* Tick rail — auto-rendered below the track as part of the component.
-   20 perceptual steps via a repeating gradient; no markup required.
-   Suppressed when an explicit .ds-slider-ticks element is present. */
-.ds-slider-field:not(:has(.ds-slider-ticks)) .ds-slider-track::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 6px);height:4px;background-image:repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px 5%);opacity:.5;pointer-events:none}
-.ds-slider-ticks{display:flex;justify-content:space-between;margin-top:6px;padding:0 1px}
-.ds-slider-ticks span{width:1px;height:4px;background:var(--gray-600);opacity:.5}
+/* Tick rail — mandatory, drawn on the track itself; no markup.
+   --ticks: number of intervals (ticks = --ticks + 1, both ends included). Default 20 = a 5% scale.
+   Discrete sliders set --ticks to (max - min) / step so every tick is a value the knob can land on.
+   --ticks-major: every Nth tick is drawn tall. Default = --ticks (ends only). Use it to mark zero
+   on bipolar controls (--ticks:20; --ticks-major:10) or group steps (--ticks:24; --ticks-major:6).
+   Set both on .ds-slider-track or any ancestor. */
+.ds-slider-track{margin-bottom:13px}
+.ds-slider-track::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 6px);height:7px;pointer-events:none;opacity:.5;
+  --_step:calc((100% - 1px) / var(--ticks,20));
+  background:
+    repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px calc(var(--_step) * var(--ticks-major,var(--ticks,20)))) 0 0/100% 7px no-repeat,
+    repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px var(--_step)) 0 0/100% 4px no-repeat}
 
 /* ===== Checkbox ===== */
 .ds-check{display:flex;align-items:center;gap:10px;cursor:pointer}

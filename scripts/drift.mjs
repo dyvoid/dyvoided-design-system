@@ -11,6 +11,9 @@
 //      — #000/#fff exempt (mask/opacity values, not visual hues)
 //      — <script> blocks exempt (JS color strings are dynamic, not hardcoded)
 //   6. Stale font <link> not matching the canonical Familjen/Hanken/JetBrains URL
+//   7. Slider without its tick rail: a range input outside .ds-slider-track /
+//      data-ds-track, or the removed .ds-slider-ticks markup
+//      — index.html exempt (its eval bar and seed dials are showcase tooling)
 //
 // Run: node scripts/drift.mjs
 // Exit code 1 if any findings.
@@ -73,6 +76,10 @@ const HUE_RE = /(?<![a-z-])(oklch|hsl|hwb|rgb)\(/g;
 // #000/#fff are mask/opacity values, not visual hues
 const HEX_RE = /#(?!0{3,8}|f{3,8})(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
 
+// Rule 7 — slider without the tick rail
+const RANGE_RE = /type=["']range["']/g;
+const OLD_TICKS_RE = /ds-slider-ticks/g;
+
 // Rule 6 — stale font link (only stylesheet links, not preconnect hints)
 const FONT_LINK_RE = /<link[^>]*rel=["']stylesheet["'][^>]*href="(https:\/\/fonts\.googleapis\.com[^"]*)"/g;
 
@@ -127,6 +134,15 @@ for (const file of targets) {
 
   // Rule 3
   for (const m of text.matchAll(HALO_RE)) add(file, ...lineColFromIndex(text, m.index), 'halo-box-shadow', snippetAround(text, m.index));
+
+  // Rule 7 — every range input lives in a .ds-slider-track, which draws the tick rail
+  if (file !== indexFile) {
+    for (const m of text.matchAll(RANGE_RE)) {
+      const ctx = text.slice(Math.max(0, m.index - 600), m.index);
+      if (!/ds-slider-track|data-ds-track/.test(ctx)) add(file, ...lineColFromIndex(text, m.index), 'slider-no-tick-rail', snippetAround(text, m.index));
+    }
+    for (const m of text.matchAll(OLD_TICKS_RE)) add(file, ...lineColFromIndex(text, m.index), 'slider-ticks-markup', snippetAround(text, m.index));
+  }
 
   // Rule 4 — px font-size. Avatar size scale is the one documented exception;
   // the entire file is exempt since every px font-size there is a size-scale pair.
