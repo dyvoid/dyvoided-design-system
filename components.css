@@ -74,7 +74,8 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 .ds-slider-track:has(input:disabled),.ds-slider-track.disabled,.ds-slider-field.disabled .ds-slider-track{opacity:.5;box-shadow:none}
 .ds-slider-track input:disabled{cursor:not-allowed}
 .ds-slider-field:has(input:disabled) .ds-slider-label,.ds-slider-field:has(input:disabled) .ds-slider-value,.ds-slider-field.disabled .ds-slider-label,.ds-slider-field.disabled .ds-slider-value{color:var(--text-disabled)}
-/* Tick rail — mandatory, drawn on the track itself; no markup.
+/* Tick rail — recommended, on by default, drawn on the track itself; no markup.
+   Opt out per slider with .no-ticks (decide case by case, see Slider.prompt.md).
    --ticks: number of intervals (ticks = --ticks + 1, both ends included). Default 20 = a 5% scale.
    Discrete sliders set --ticks to (max - min) / step so every tick is a value the knob can land on.
    --ticks-major: every Nth tick is drawn tall. Default = --ticks (ends only). Use it to mark zero
@@ -86,6 +87,9 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
   background:
     repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px calc(var(--_step) * var(--ticks-major,var(--ticks,20)))) 0 0/100% 7px no-repeat,
     repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px var(--_step)) 0 0/100% 4px no-repeat}
+
+.ds-slider-track.no-ticks{margin-bottom:0}
+.ds-slider-track.no-ticks::after{content:none}
 
 /* ===== Checkbox ===== */
 .ds-check{display:flex;align-items:center;gap:10px;cursor:pointer}

@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Tick rail is mandatory. Discrete sliders (step set, at most 40 stops) get one tick per stop;
+// Tick rail is recommended and on by default; `ticks={false}` omits it. Discrete sliders (step set, at most 40 stops) get one tick per stop;
 // otherwise a decorative 20-interval scale. `ticks` / `ticksMajor` override.
 const MAX_STOP_TICKS = 40;
 
@@ -12,7 +12,8 @@ function defaultTicks(min, max, step) {
 
 export function Slider({ value = 50, min = 0, max = 100, step, onChange, label, valueLabel, accent = 'primary', disabled = false, ticks, ticksMajor }) {
   const pct = ((value - min) / (max - min)) * 100;
-  const n = ticks ?? defaultTicks(min, max, step);
+  const showTicks = ticks !== false;
+  const n = typeof ticks === 'number' ? ticks : defaultTicks(min, max, step);
   const major = ticksMajor ?? n;
   const tickStep = `calc((100% - 1px) / ${n})`;
   const color = accent === 'secondary' ? 'var(--accent-1-500)' : 'var(--primary)';
@@ -33,13 +34,13 @@ export function Slider({ value = 50, min = 0, max = 100, step, onChange, label, 
           style={{ position: 'absolute', inset: '-7px 0', width: '100%', height: 22, opacity: 0, cursor: disabled ? 'not-allowed' : 'pointer', margin: 0 }}
         />
       </div>
-      <div aria-hidden="true" style={{
+      {showTicks && <div aria-hidden="true" style={{
         height: 7, marginTop: 6, opacity: 0.5, pointerEvents: 'none',
         background: [
           `repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px calc(${tickStep} * ${major})) 0 0/100% 7px no-repeat`,
           `repeating-linear-gradient(to right,var(--gray-600) 0 1px,transparent 1px ${tickStep}) 0 0/100% 4px no-repeat`,
         ].join(','),
-      }} />
+      }} />}
     </div>
   );
 }
