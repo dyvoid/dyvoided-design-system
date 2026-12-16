@@ -11,7 +11,7 @@
 //      — #000/#fff exempt (mask/opacity values, not visual hues)
 //      — <script> blocks exempt (JS color strings are dynamic, not hardcoded)
 //   6. Stale font <link> not matching the canonical Familjen/Hanken/JetBrains URL
-//   7. Slider without its tick rail: a range input outside .ds-slider-track /
+//   7. Slider structure: a range input outside .ds-slider-track /
 //      data-ds-track, or the removed .ds-slider-ticks markup
 //      — index.html exempt (its eval bar and seed dials are showcase tooling)
 //
@@ -76,7 +76,7 @@ const HUE_RE = /(?<![a-z-])(oklch|hsl|hwb|rgb)\(/g;
 // #000/#fff are mask/opacity values, not visual hues
 const HEX_RE = /#(?!0{3,8}|f{3,8})(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
 
-// Rule 7 — slider without the tick rail
+// Rule 7 — slider structure (the tick rail itself is recommended, not enforced)
 const RANGE_RE = /type=["']range["']/g;
 const OLD_TICKS_RE = /ds-slider-ticks/g;
 
@@ -135,7 +135,7 @@ for (const file of targets) {
   // Rule 3
   for (const m of text.matchAll(HALO_RE)) add(file, ...lineColFromIndex(text, m.index), 'halo-box-shadow', snippetAround(text, m.index));
 
-  // Rule 7 — every range input lives in a .ds-slider-track, which draws the tick rail
+  // Rule 7 — every range input lives in a .ds-slider-track
   if (file !== indexFile) {
     for (const m of text.matchAll(RANGE_RE)) {
       const ctx = text.slice(Math.max(0, m.index - 600), m.index);

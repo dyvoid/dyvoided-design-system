@@ -52,7 +52,7 @@ Rules:
   - Avatar, WindowChrome
 - `templates/` — 10 full app-shell templates built with `ds-*` classes: Video Editor, DAW Sequencer, Image Editor, Dev Dashboard, Dashboard Kanban, Editorial Reader, Messaging, File Manager, Marketing Landing, Account Settings.
 - `guidelines/` — foundation specimen cards (colors, type, spacing, elevation, radii, scrollbars, density).
-- `scripts/drift.mjs` — drift detector. Scans all specimens, templates, and JSX for banned patterns (unpinned lucide, inline `oklch(from var())`, hardcoded hues, non-token px font sizes, stale font links, sliders without the tick rail). Run `node scripts/drift.mjs` from the repo root.
+- `scripts/drift.mjs` — drift detector. Scans all specimens, templates, and JSX for banned patterns (unpinned lucide, inline `oklch(from var())`, hardcoded hues, non-token px font sizes, stale font links, range inputs outside a slider track). Run `node scripts/drift.mjs` from the repo root.
 - `index.html` — the showcase. Assembles components into a realistic layout and iframes every specimen and template.
 
 ## Foundations
@@ -65,7 +65,7 @@ Rules:
 
 **Presence** — A single `--presence` knob (0.0 to 1.0) controls how strongly surfaces assert themselves. At 0, the system is nearly flat: minimal shadows, no gradients, no inset highlights. At 1, it's lush and tactile: full layered shadows, gradient fills on buttons and controls, visible inset rails and specular edge highlights. Default is 0.5. One value drives every shadow, highlight, and muted-bg fill opacity in the system. Set it once per app to match the desired feel — a calm reading tool might sit at 0.2, a dense creative tool at 0.8.
 
-**Tick rail** — Every slider has a tick rail under its track. This is part of the identity, and a slider without one is off-brand. The track draws it, so no markup is needed. The ticks carry meaning: a discrete slider gets one tick per value it can take (`--ticks: (max - min) / step`), a bipolar slider gets a tall tick at zero (`--ticks-major: 10`), and a continuous slider keeps the default 5% scale. Ticks never suggest stops that don't exist. See `components/controls/Slider.prompt.md`.
+**Tick rail** — Sliders have a tick rail under their track by default, and it is recommended: it is part of the identity. The track draws it, so no markup is needed. Whether a given slider keeps it is a case-by-case call; add `.no-ticks` to the track to omit it (see below). Where kept, the ticks carry meaning: a discrete slider gets one tick per value it can take (`--ticks: (max - min) / step`), a bipolar slider gets a tall tick at zero (`--ticks-major: 10`), and a continuous slider keeps the default 5% scale. Ticks never suggest stops that don't exist. See `components/controls/Slider.prompt.md`.
 
 **Corners** — Sharp 2px on all controls and panels. Full pill (999px) only for switches, badges, dots, avatars, and scrollbar thumbs.
 
