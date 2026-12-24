@@ -1,0 +1,18 @@
+<!-- @dsCard group="Components" viewport="460x220" name="Disclosure" subtitle="Closed rows show their value; one open" -->
+<html><head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;background:var(--surface-app);padding:24px;font-family:var(--font-body);}</style></head>
+<body data-theme="dark">
+<div class="ds-disclosure-group" style="max-width:400px">
+<div class="ds-disclosure">
+  <button type="button" class="ds-disclosure-head" aria-expanded="false"><span class="ds-disclosure-label">Format</span><span class="ds-disclosure-summary">WAV, 24-bit, 48 kHz</span><svg class="ds-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<div class="ds-disclosure open">
+  <button type="button" class="ds-disclosure-head" aria-expanded="true" aria-controls="body-metadata"><span class="ds-disclosure-label">Metadata</span><svg class="ds-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="ds-disclosure-body" id="body-metadata"><span style="font-size:var(--text-sm);color:var(--text-tertiary)">Fields for the open row go here.</span></div>
+</div>
+<div class="ds-disclosure">
+  <button type="button" class="ds-disclosure-head" aria-expanded="false"><span class="ds-disclosure-label">Destination</span><span class="ds-disclosure-summary">/exports/2025/final-mixes-and-stems/session-one</span><svg class="ds-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</div>
+<script src="../../scripts/ds-eval-apply.js"></script></body></html>

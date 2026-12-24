@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="360x140" name="Knob" subtitle="Unipolar, bipolar and disabled" -->
+<html><head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;background:var(--surface-app);padding:24px;font-family:var(--font-body);display:flex;gap:24px;align-items:flex-start}</style></head>
+<body data-theme="dark">
+<div class="ds-knob">
+  <div class="ds-knob-dial" role="slider" tabindex="0" aria-label="Mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-valuetext="70 %">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ds-knob-track" d="M 11.27 36.73 A 18 18 0 1 1 36.73 36.73"/><path class="ds-knob-value" d="M 11.27 36.73 A 18 18 0 1 1 38.56 13.42"/><circle class="ds-knob-cap" cx="24" cy="24" r="12.5"/><line class="ds-knob-pointer" x1="24" y1="24" x2="32.09" y2="18.12"/></svg>
+  </div>
+  <span class="ds-knob-label-row"><span class="ds-knob-label">Mix</span></span>
+  <button type="button" class="ds-knob-value-text ds-tnum" aria-label="Mix value, type to set">70 %</button>
+</div>
+<div class="ds-knob">
+  <div class="ds-knob-dial" role="slider" tabindex="0" aria-label="Gain" aria-valuemin="-24" aria-valuemax="24" aria-valuenow="-6" aria-valuetext="-6.0 dB">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ds-knob-track" d="M 11.27 36.73 A 18 18 0 1 1 36.73 36.73"/><path class="ds-knob-value" d="M 14.0 9.03 A 18 18 0 0 1 24.0 6.0"/><circle class="ds-knob-cap" cx="24" cy="24" r="12.5"/><line class="ds-knob-pointer" x1="24" y1="24" x2="18.44" y2="15.69"/></svg>
+  </div>
+  <span class="ds-knob-label-row"><span class="ds-knob-label">Gain</span></span>
+  <button type="button" class="ds-knob-value-text ds-tnum" aria-label="Gain value, type to set">-6.0 dB</button>
+</div>
+<div class="ds-knob disabled">
+  <div class="ds-knob-dial" role="slider" tabindex="-1" aria-label="Drive" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30 %" aria-disabled="true">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="ds-knob-track" d="M 11.27 36.73 A 18 18 0 1 1 36.73 36.73"/><path class="ds-knob-value" d="M 11.27 36.73 A 18 18 0 0 1 9.44 13.42"/><circle class="ds-knob-cap" cx="24" cy="24" r="12.5"/><line class="ds-knob-pointer" x1="24" y1="24" x2="15.91" y2="18.12"/></svg>
+  </div>
+  <span class="ds-knob-label-row"><span class="ds-knob-label">Drive</span></span>
+  <button type="button" class="ds-knob-value-text ds-tnum" aria-label="Drive value, type to set" disabled>30 %</button>
+</div>
+<script src="../../scripts/ds-eval-apply.js"></script></body></html>
