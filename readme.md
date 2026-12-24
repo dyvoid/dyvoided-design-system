@@ -43,10 +43,10 @@ Rules:
 
 - `styles.css` — the one entry point. Import this in any consuming app.
 - `tokens/` — colors, typography, spacing, effects (shadow/radius/focus-ring), motion, interaction (hover/press/focus-visible + reduced-motion + native browser surfaces), scrollbar.
-- `components/` — 25 reusable primitives, each with a `.jsx` reference implementation and a canonical `.card.html` visual specimen (ProgressBar and Spinner share `progress.card.html`), plus the CSS-only Scrim:
+- `components/` — 26 reusable primitives, each with a `.jsx` reference implementation and a canonical `.card.html` visual specimen (ProgressBar and Spinner share `progress.card.html`), plus the CSS-only Scrim:
   - Button, Input, Select, Checkbox, Switch, Slider, Knob, Segmented
   - Panel, Disclosure, DataTable
-  - Badge, Tooltip, Toast, EmptyState, ProgressBar, Spinner
+  - Badge, Tooltip, HelpTip, Toast, EmptyState, ProgressBar, Spinner
   - Tabs, Breadcrumb, SidebarNav
   - Dialog, Menu, CommandPalette, Scrim
   - Avatar, WindowChrome
