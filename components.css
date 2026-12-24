@@ -106,8 +106,8 @@ a.ds-btn,a.ds-btn:hover{text-decoration:none}
 .ds-knob-label-row{display:inline-flex;align-items:center;gap:3px;max-width:100%}
 .ds-knob-label{max-width:100%;overflow:hidden;color:var(--text-tertiary);font-size:var(--font-size-xs);text-align:center;text-overflow:ellipsis;white-space:nowrap}
 /* One fixed width for the readout and its type-in field, so the layout holds as values and units
-   change ("-120.0 dB", "20.0 kHz", "10000 ms" fit). */
-.ds-knob-value-text,.ds-knob-input{box-sizing:border-box;width:calc(9ch + 10px);max-width:100%;padding:0 4px;border:1px solid transparent;border-radius:var(--radius-xs);background:none;color:var(--text-primary);font-family:var(--font-mono);font-size:var(--font-size-xs);text-align:center;cursor:text}
+   change ("-120.0 dB", "-24.0 dBFS", "-16.0 LUFS", "10000 ms" fit). */
+.ds-knob-value-text,.ds-knob-input{box-sizing:border-box;width:calc(10ch + 10px);max-width:100%;padding:0 4px;border:1px solid transparent;border-radius:var(--radius-xs);background:none;color:var(--text-primary);font-family:var(--font-mono);font-size:var(--font-size-xs);text-align:center;cursor:text}
 .ds-knob-value-text:not(:disabled):hover{border-color:var(--border-subtle)}
 .ds-knob-value-text:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ds-knob-value-text:disabled{cursor:not-allowed}
